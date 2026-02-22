@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SharpCube\SharpCube.csproj" />
+    <ProjectReference Include="..\SharpSolvers\SharpSolvers.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
