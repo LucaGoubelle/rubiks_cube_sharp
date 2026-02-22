@@ -6,11 +6,13 @@ public class CubeMover
 {
     private STDMoves stdMoves;
     private AxisMoves axisMoves;
+    private WMoves wMoves;
 
     public CubeMover()
     {
         this.stdMoves = new STDMoves();
         this.axisMoves = new AxisMoves();
+        this.wMoves = new WMoves();
     }
 
     public Cube SimpleMove(Cube cube, string mv)
@@ -61,6 +63,15 @@ public class CubeMover
                 break;
             case "F2":
                 cube = this.stdMoves.MoveF2(cube);
+                break;
+            case "Uw":
+                cube = this.wMoves.MoveUw(cube);
+                break;
+            case "Uw'":
+                cube = this.wMoves.MoveUwPrime(cube);
+                break;
+            case "Uw2":
+                cube = this.wMoves.MoveUw2(cube);
                 break;
             case "y":
                 cube = this.axisMoves.MoveY(cube);

@@ -5,10 +5,9 @@ using SharpCube.moves;
 
 CubeBuilder builder = new CubeBuilder();
 CubePrinter printer = new CubePrinter();
-// CubeMover mover = new CubeMover();
-CubeScrambler scrambler = new CubeScrambler();
+CubeMover mover = new CubeMover();
 
 Cube cube = builder.Build(3);
 printer.PrintCube(cube);
-cube = scrambler.Scramble(cube);
+cube = mover.SimpleMove(cube, "Uw2");
 printer.PrintCube(cube);
