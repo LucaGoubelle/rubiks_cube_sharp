@@ -1,5 +1,7 @@
 ﻿namespace SharpCube.data;
 
+using SharpCube.exceptions;
+
 public class CubeBuilder
 {
     private List<List<string>> BuildFace(int size, string elem)
@@ -19,14 +21,21 @@ public class CubeBuilder
 
     public Cube Build(int size)
     {
-        return new Cube(
-            this.BuildFace(size, "green"),
-            this.BuildFace(size, "yellow"),
-            this.BuildFace(size, "blue"),
-            this.BuildFace(size, "orange"),
-            this.BuildFace(size, "red"),
-            this.BuildFace(size, "white")
-        );
+        try
+        {
+            return new Cube(
+                this.BuildFace(size, "green"),
+                this.BuildFace(size, "yellow"),
+                this.BuildFace(size, "blue"),
+                this.BuildFace(size, "orange"),
+                this.BuildFace(size, "red"),
+                this.BuildFace(size, "white")
+            );  
+        } catch(Exception exc)
+        {
+            Console.WriteLine(exc.Message);
+            throw new CubeBuilderException("ERR: Something failed in CubeBuilder::Build(int size);");
+        }
     }
 
 }
