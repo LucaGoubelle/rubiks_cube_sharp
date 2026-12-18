@@ -4,10 +4,10 @@ public class RotateHelpers
 {
     public static List<List<string>> GenEmptyFace(int size)
     {
-        List<List<string>> face = new List<List<string>>();
+        List<List<string>> face = [];
         for(int i = 0; i < size; i++)
         {
-            List<string> row = new List<string>();
+            List<string> row = [];
             for(int j=0;j<size;j++)
                 row.Add("");
             face.Add(row);
@@ -18,10 +18,10 @@ public class RotateHelpers
     public static List<List<string>> CopyFace(List<List<string>> face)
     {
         int size = face.Count;
-        List<List<string>> newFace = new List<List<string>>();
+        List<List<string>> newFace = [];
         for(int i = 0; i < size; i++)
         {
-            List<string> row = new List<string>();
+            List<string> row = [];
             for(int j=0;j<size;j++)
                 row.Add(face[i][j]);
             newFace.Add(row);

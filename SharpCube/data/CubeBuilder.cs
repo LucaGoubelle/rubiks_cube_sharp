@@ -6,14 +6,12 @@ public class CubeBuilder
 {
     private List<List<string>> BuildFace(int size, string elem)
     {
-        List<List<string>> face = new List<List<string>>();
+        List<List<string>> face = [];
         for(int i = 0; i < size; i++)
         {
-            List<string> row = new List<string>();
+            List<string> row = [];
             for(int j=0; j < size; j++)
-            {
-                row.Add(elem);   
-            }
+                row.Add(elem);
             face.Add(row);
         }
         return face;

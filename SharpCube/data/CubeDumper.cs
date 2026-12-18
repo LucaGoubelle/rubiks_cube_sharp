@@ -17,18 +17,22 @@ public class CubeDumper
 
     private string DumpFace(List<List<string>> face)
     {
-        string content = "[\n";
+        List<string> content = ["[\n"];
         foreach(List<string> row in face)
         {
-            content += "\t[";
+            content.Add("\t[");
             foreach(string elem in row)
-                content += "\""+elem+"\",";
-            content = content.Remove(content.Length-1);
-            content += "],\n";
+            {
+                content.Add("\""+elem+"\"");
+                content.Add(",");
+            }
+            content.RemoveAt(content.Count - 1);
+            content.Add("]");
+            content.Add(",\n");
         }
-        content = content.Remove(content.Length-1);
-        content = content.Remove(content.Length-1);
-        content += "\n]";
-        return content;   
+        content.RemoveAt(content.Count - 1);
+        content.Add("\n]");
+        return string.Join("", content);   
     }
+
 }
