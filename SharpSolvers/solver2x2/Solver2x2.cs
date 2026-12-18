@@ -1,6 +1,7 @@
 namespace SharpSolvers.solver2x2;
 
 using SharpCube.data;
+using SharpSolvers.solver2x2.handlers;
 
 public class Solver2x2
 {

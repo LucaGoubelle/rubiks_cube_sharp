@@ -4,7 +4,7 @@ using SharpCube.data;
 
 public class Corner2Seeker
 {
-    private Cube2x2Scanner Scanner;
+    private readonly Cube2x2Scanner Scanner;
 
     public Corner2Seeker()
     {
@@ -27,4 +27,5 @@ public class Corner2Seeker
         }
         return targetedOrient+"::"+targetedColors;
     }
+
 }

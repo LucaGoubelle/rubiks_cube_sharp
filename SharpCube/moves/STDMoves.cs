@@ -2,17 +2,17 @@ namespace SharpCube.moves;
 
 using SharpCube.data;
 
-public class STDMoves
+public class STDMoves : CubeMoves
 {
     public Cube MoveU(Cube cube)
     {
         int size = cube.Up.Count;
-        cube.Up = RotateHelpers.Rotate(cube.Up);
+        cube.Up = this.rotateHelpers.Rotate(cube.Up);
 
-        List<List<string>> newFront = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newLeft = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newRight = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newBack = RotateHelpers.GenEmptyFace(size);
+        List<List<string>> newFront = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newLeft = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newRight = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newBack = this.rotateHelpers.GenEmptyFace(size);
 
         for(int i = 0; i < size; i++)
         {
@@ -22,10 +22,10 @@ public class STDMoves
             newBack[0][i] = cube.Left[0][i];
         }
 
-        cube.Front = RotateHelpers.Transfert(cube.Front, newFront);
-        cube.Left = RotateHelpers.Transfert(cube.Left, newLeft);
-        cube.Right = RotateHelpers.Transfert(cube.Right, newRight);
-        cube.Back = RotateHelpers.Transfert(cube.Back, newBack);
+        cube.Front = this.rotateHelpers.Transfert(cube.Front, newFront);
+        cube.Left = this.rotateHelpers.Transfert(cube.Left, newLeft);
+        cube.Right = this.rotateHelpers.Transfert(cube.Right, newRight);
+        cube.Back = this.rotateHelpers.Transfert(cube.Back, newBack);
 
         return cube;
     }
@@ -47,12 +47,12 @@ public class STDMoves
     public Cube MoveD(Cube cube)
     {
         int size = cube.Down.Count;
-        cube.Down = RotateHelpers.Rotate(cube.Down);
+        cube.Down = this.rotateHelpers.Rotate(cube.Down);
 
-        List<List<string>> newFront = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newLeft = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newRight = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newBack = RotateHelpers.GenEmptyFace(size);
+        List<List<string>> newFront = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newLeft = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newRight = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newBack = this.rotateHelpers.GenEmptyFace(size);
 
         for(int i = 0; i < size; i++)
         {
@@ -62,10 +62,10 @@ public class STDMoves
             newBack[size-1][i] = cube.Right[size-1][i];
         }
 
-        cube.Front = RotateHelpers.Transfert(cube.Front, newFront);
-        cube.Left = RotateHelpers.Transfert(cube.Left, newLeft);
-        cube.Right = RotateHelpers.Transfert(cube.Right, newRight);
-        cube.Back = RotateHelpers.Transfert(cube.Back, newBack);
+        cube.Front = this.rotateHelpers.Transfert(cube.Front, newFront);
+        cube.Left = this.rotateHelpers.Transfert(cube.Left, newLeft);
+        cube.Right = this.rotateHelpers.Transfert(cube.Right, newRight);
+        cube.Back = this.rotateHelpers.Transfert(cube.Back, newBack);
 
         return cube;
     }
@@ -87,12 +87,12 @@ public class STDMoves
     public Cube MoveL(Cube cube)
     {
         int size = cube.Left.Count;
-        cube.Left = RotateHelpers.Rotate(cube.Left);
+        cube.Left = this.rotateHelpers.Rotate(cube.Left);
 
-        List<List<string>> newUp = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newFront = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newDown = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newBack = RotateHelpers.GenEmptyFace(size);
+        List<List<string>> newUp = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newFront = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newDown = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newBack = this.rotateHelpers.GenEmptyFace(size);
 
         for(int i = 0; i < size; i++)
         {
@@ -102,10 +102,10 @@ public class STDMoves
             newUp[i][size-1] = cube.Back[i][size-1];
         }
 
-        cube.Front = RotateHelpers.Transfert(cube.Front, newFront);
-        cube.Up = RotateHelpers.Transfert(cube.Up, RotateHelpers.RotateTwice(newUp));
-        cube.Down = RotateHelpers.Transfert(cube.Down, newDown);
-        cube.Back = RotateHelpers.Transfert(cube.Back, RotateHelpers.RotateTwice(newBack));
+        cube.Front = this.rotateHelpers.Transfert(cube.Front, newFront);
+        cube.Up = this.rotateHelpers.Transfert(cube.Up, this.rotateHelpers.RotateTwice(newUp));
+        cube.Down = this.rotateHelpers.Transfert(cube.Down, newDown);
+        cube.Back = this.rotateHelpers.Transfert(cube.Back, this.rotateHelpers.RotateTwice(newBack));
 
         return cube;
     }
@@ -127,12 +127,12 @@ public class STDMoves
     public Cube MoveR(Cube cube)
     {
         int size = cube.Right.Count;
-        cube.Right = RotateHelpers.Rotate(cube.Right);
+        cube.Right = this.rotateHelpers.Rotate(cube.Right);
 
-        List<List<string>> newFront = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newUp = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newBack = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newDown = RotateHelpers.GenEmptyFace(size);
+        List<List<string>> newFront = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newUp = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newBack = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newDown = this.rotateHelpers.GenEmptyFace(size);
 
         for(int i = 0; i < size; i++)
         {
@@ -142,10 +142,10 @@ public class STDMoves
             newDown[i][0] = cube.Back[i][0];
         }
 
-        cube.Front = RotateHelpers.Transfert(cube.Front, newFront);
-        cube.Up = RotateHelpers.Transfert(cube.Up, newUp);
-        cube.Back = RotateHelpers.Transfert(cube.Back, RotateHelpers.RotateTwice(newBack));
-        cube.Down = RotateHelpers.Transfert(cube.Down, RotateHelpers.RotateTwice(newDown));
+        cube.Front = this.rotateHelpers.Transfert(cube.Front, newFront);
+        cube.Up = this.rotateHelpers.Transfert(cube.Up, newUp);
+        cube.Back = this.rotateHelpers.Transfert(cube.Back, this.rotateHelpers.RotateTwice(newBack));
+        cube.Down = this.rotateHelpers.Transfert(cube.Down, this.rotateHelpers.RotateTwice(newDown));
 
         return cube;
     }
@@ -167,12 +167,12 @@ public class STDMoves
     public Cube MoveF(Cube cube)
     {
         int size = cube.Front.Count;
-        cube.Front = RotateHelpers.Rotate(cube.Front);
+        cube.Front = this.rotateHelpers.Rotate(cube.Front);
 
-        List<List<string>> newUp = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newLeft = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newRight = RotateHelpers.GenEmptyFace(size);
-        List<List<string>> newDown = RotateHelpers.GenEmptyFace(size);
+        List<List<string>> newUp = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newLeft = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newRight = this.rotateHelpers.GenEmptyFace(size);
+        List<List<string>> newDown = this.rotateHelpers.GenEmptyFace(size);
 
         for(int i = 0; i < size; i++)
         {
@@ -182,10 +182,10 @@ public class STDMoves
             newDown[i][0] = cube.Right[i][0];
         }
 
-        cube.Up = RotateHelpers.Transfert(cube.Up, RotateHelpers.Rotate(newUp));
-        cube.Left = RotateHelpers.Transfert(cube.Left, RotateHelpers.Rotate(newLeft));
-        cube.Right = RotateHelpers.Transfert(cube.Right, RotateHelpers.Rotate(newRight));
-        cube.Down = RotateHelpers.Transfert(cube.Down, RotateHelpers.Rotate(newDown));
+        cube.Up = this.rotateHelpers.Transfert(cube.Up, this.rotateHelpers.Rotate(newUp));
+        cube.Left = this.rotateHelpers.Transfert(cube.Left, this.rotateHelpers.Rotate(newLeft));
+        cube.Right = this.rotateHelpers.Transfert(cube.Right, this.rotateHelpers.Rotate(newRight));
+        cube.Down = this.rotateHelpers.Transfert(cube.Down, this.rotateHelpers.Rotate(newDown));
 
         return cube;
     }

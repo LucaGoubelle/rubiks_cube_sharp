@@ -3,9 +3,9 @@ using SharpCube.data;
 using SharpCube.display;
 using SharpCube.moves;
 
-CubeBuilder builder = new CubeBuilder();
-CubePrinter printer = new CubePrinter();
-CubeMover mover = new CubeMover();
+CubeBuilder builder = new();
+CubePrinter printer = new();
+CubeMover mover = new();
 
 Cube cube = builder.Build(3);
 printer.PrintCube(cube);

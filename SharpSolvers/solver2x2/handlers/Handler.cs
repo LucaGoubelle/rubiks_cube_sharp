@@ -1,4 +1,4 @@
-namespace SharpSolvers.solver2x2;
+namespace SharpSolvers.solver2x2.handlers;
 
 using SharpCube.moves;
 
@@ -11,5 +11,4 @@ public class Handler
         this.Mover = new CubeMover();
     }
 
-    
 }

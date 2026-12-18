@@ -6,7 +6,7 @@ public class Cube2x2Scanner
 {
     public string ScanCorner(Cube cube, string orient)
     {
-        Dictionary<string, string> hmap = new Dictionary<string, string>();
+        Dictionary<string, string> hmap = [];
         int last = cube.Front.Count - 1;
 
         hmap.Add("up_front_right", cube.Up[last][last]+"_"+cube.Front[0][last]+"_"+cube.Right[0][0]);

@@ -2,7 +2,7 @@ namespace SharpCube.moves;
 
 public class RotateHelpers
 {
-    public static List<List<string>> GenEmptyFace(int size)
+    public List<List<string>> GenEmptyFace(int size)
     {
         List<List<string>> face = [];
         for(int i = 0; i < size; i++)
@@ -15,7 +15,7 @@ public class RotateHelpers
         return face;
     }
 
-    public static List<List<string>> CopyFace(List<List<string>> face)
+    public List<List<string>> CopyFace(List<List<string>> face)
     {
         int size = face.Count;
         List<List<string>> newFace = [];
@@ -29,10 +29,10 @@ public class RotateHelpers
         return newFace;
     }
 
-    public static List<List<string>> Rotate(List<List<string>> face)
+    public List<List<string>> Rotate(List<List<string>> face)
     {
         int size = face.Count;
-        List<List<string>> newFace = GenEmptyFace(size);
+        List<List<string>> newFace = this.GenEmptyFace(size);
         for(int i = 0; i < size; i++)
         {
             int cnt = size - 1;
@@ -46,21 +46,21 @@ public class RotateHelpers
         return newFace;
     }
 
-    public static List<List<string>> RotateAsync(List<List<string>> face)
+    public List<List<string>> RotateAsync(List<List<string>> face)
     {
         for(int i=0;i<3;i++)
-            face = Rotate(face);
+            face = this.Rotate(face);
         return face;
     }
 
-    public static List<List<string>> RotateTwice(List<List<string>> face)
+    public List<List<string>> RotateTwice(List<List<string>> face)
     {
         for(int i=0;i<2;i++)
-            face = Rotate(face);
+            face = this.Rotate(face);
         return face;
     }
 
-    public static List<List<string>> Transfert(List<List<string>> face, List<List<string>> newFace)
+    public List<List<string>> Transfert(List<List<string>> face, List<List<string>> newFace)
     {
         int size = face.Count;
         for(int i=0 ; i<size ; i++)
